@@ -2,7 +2,7 @@ import os, subprocess
 from dotenv import load_dotenv
 from anthropic import Anthropic
 
-TOOLS = [              # this the list of tools definitions available to the model through the harness.
+TOOLS = [              # this is the list of tool definitions available to the model through the harness.
     {
         "name": "bash",
         "description": "Run a shell command",
@@ -18,7 +18,7 @@ TOOLS = [              # this the list of tools definitions available to the mod
     }
 ]
 
-def run_command(command):     # this is an auxiliary function available to the model through the harness as a tool, it runs a shell command and returns the output.
+def run_command(command):     # the harness's implementation of the "bash" tool. The model never sees this function: it only sees the TOOLS schema, and when it emits a tool_use named "bash", the harness calls this function and sends the output back as a tool_result.
 
     try: 
         result = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=30)
@@ -31,10 +31,10 @@ def run_command(command):     # this is an auxiliary function available to the m
 
 
 
-def agent_loop(messages, client, model, system = ""):    # the agent_loop function is the core of the agent, it takes the user query and response history in memory and hands it over to the model, 
+def agent_loop(messages, client, model, system = ""):    # the agent_loop function is the core of the agent, it sends the whole conversation history to the model, 
                                                          # this function also loops over the model response blocks and appends their results, including those from tools calls (if any).
 
-    while True:   # this is the loop queries the model and appends its reponses to memory (messages).
+    while True:   # this loop queries the model and appends its responses to the conversation history (messages).
 
         response = client.messages.create(               # this is the call to the model with all required parameters (including the available tools), message history and system prompt.
             model = model,
@@ -44,7 +44,7 @@ def agent_loop(messages, client, model, system = ""):    # the agent_loop functi
             system = system,
         )
 
-        messages.append(                                # this appends the model response to memory (messages). It is required to be appended with assistant role, and to append the full response content (all the blocks in the response).
+        messages.append(                                # this appends the model response to the conversation history (messages). It is required to be appended with assistant role, and to append the full response content (all the blocks in the response).
             {
                 "role": "assistant",
                 "content": response.content,
@@ -54,7 +54,7 @@ def agent_loop(messages, client, model, system = ""):    # the agent_loop functi
         if response.stop_reason != "tool_use":          # if the response stop_reason is not tool_use (for example, end_turn), the loop ends.
             return
         
-        else:                                           # the else block iterates over the tool_use blocks and appends the results to memory (messages).
+        else:                                           # the else block iterates over the tool_use blocks and appends the results to the conversation history (messages).
                                                         # it is important to know that when a model ask the harness for tool(s) execution(s), the resulting output(s) must be appended as well (matched by the same id),
                                                         # only then the model can be called again without failing the loop.               
 
@@ -72,8 +72,8 @@ def agent_loop(messages, client, model, system = ""):    # the agent_loop functi
                         "content": output,
                         })
 
-            messages.append({                           # this appends the results to memory (messages) with the user role, it is required to be appended with user role, and to append the full results content (all the blocks in the results),
-                                                        # in short, this the full answer of the harness to the model's request for tool(s) execution(s).
+            messages.append({                           # this appends the results to the conversation history (messages) with the user role, it is required to be appended with user role, and to append the full results content (all the blocks in the results),
+                                                        # in short, this is the full answer of the harness to the model's request for tool(s) execution(s).
                 "role": "user",
                 "content": results,
             })
@@ -84,33 +84,33 @@ if __name__ == "__main__":                      # the main function that runs th
     
     load_dotenv()                               # this function loads the environment variables from the .env file. 
     
-    model = os.environ.get("MODEL_ID")          # currently using: claude-opus-5-5, this gets the model ID from the environment variables at .env file.
+    model = os.environ.get("MODEL_ID")          # this gets the model ID from the environment variables at .env file.
 
     client = Anthropic()                        # this creates a client object that is used to interact with the Anthropic API (Anthropic SDK).
 
     system = "Give a short and concise answer to the user's query."    # this is the system prompt that is used to guide and enforce the agent's behavior.
 
-    messages = []                               # this list of messages will work as the agent's MEMORY, it is used to store the conversation history that works as context for the agent.
+    messages = []                               # the conversation history (the model's context): every user, assistant and tool_result message, resent on every call. It lives only in RAM and is lost on exit.
 
 
-    while True:                                 # this is the main loop that runs the agent, takes user input and appends it to memory (messages), also calls the agent loop and prints the output (last message in memory).
+    while True:                                 # this is the main loop that runs the agent, takes user input and appends it to the conversation history (messages), also calls the agent loop and prints the output (last message in the conversation history).
 
         query = input("\nEnter a query: ")      # takes the user input.
 
         if query.lower() == "exit" or query.lower() == "quit" or query.lower() == "q":   # this is the exit mechanism, if the user types exit, quit, or q, the loop and the whole program ends.
             break
 
-        else:                                   # the else block appends the user query to memory, calls the agent loop, and prints the output (last message in memory).
-            messages.append(                    # this appends the user query to memory.
+        else:                                   # the else block appends the user query to the conversation history, calls the agent loop, and prints the output (last message in the conversation history).
+            messages.append(                    # this appends the user query to the conversation history.
                 {
                     "role": "user",
                     "content": query
                 }
             )
 
-            agent_loop(messages, client, model, system)      # this function is the core of the agent, it takes the user query and modelresponse(s) history in memory and hands it over to the model.
+            agent_loop(messages, client, model, system)      # this function is the core of the agent, it sends the whole conversation history to the model.
 
-            blocks = messages[-1]["content"]                 # this gets the last message in memory (the assistant's response).
+            blocks = messages[-1]["content"]                 # this gets the last message in the conversation history (the assistant's response).
 
             for block in blocks:                             # this loops over the blocks in the last message.
                 if getattr(block, "type", None) == "text":   # this checks if the block is a text block.

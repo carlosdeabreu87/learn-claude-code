@@ -87,7 +87,15 @@ Live task: `python -m my_harness.agent`, then ask: "how many .py files are in s0
 - 2026-11-27, added test `test_repl_keeps_one_history_across_turns` on request. It runs the `__main__` block via `runpy` with a fake `Anthropic`, a no-op `load_dotenv` and scripted `input` (two questions, then `q`). It checks that the second model call sees `[user, assistant, user]` and that both answers are printed. Failed for the right reason: `['user'] != ['user', 'assistant', 'user']`.
 
 ## Review
-- (pending)
+2026-11-28, on commit `53431ac` (pushed). 10/10 pass, compiles cleanly. No correctness bugs in the loop: assistant turn appended whole, exits on any stop_reason other than tool_use, one user message with every tool_result matched by id, blocks read by `.type`.
+- Edge 1 (REPL crash): pressing Enter on an empty query sends `content: ""`. The API rejects empty user content (400), and the uncaught exception kills the REPL.
+- Edge 2: Ctrl-D / Ctrl-C at the prompt prints a traceback (EOFError / KeyboardInterrupt) instead of exiting cleanly.
+- Edge 3: `max_tokens=1000` is tight, and thinking counts toward it. If a response is cut off, stop_reason is `max_tokens`, the loop exits silently and the REPL prints partial text or nothing.
+- Comment fixes: l.21 the model never sees `run_command`, only the `TOOLS` schema named "bash"; the harness maps the call to the function. l.93 `messages` is the conversation history/context and is lost on exit, while "memory" in this course means s09's persistent memory. l.87 "currently using claude-opus-5-5" will go stale (it comes from .env). Typos at l.5/l.37.
+- Style nits: `else` after `return`/`break` is redundant; `query.lower() in (...)`; `getattr(block, "type", None)` can be `block.type` since SDK blocks always have one.
+- Design differences discussed (concept only): the reference blocks a few dangerous commands, truncates huge outputs, sets a much larger max_tokens, names the cwd in a system prompt that pushes the model to act, prints a short preview of each tool output, and treats an empty query as quit.
+- 2026-11-28, re-review of the comment fixes (uncommitted): l.21 and l.93 are now correct and l.87 is fixed. Replacing memory → "in the conversation history" everywhere left grammar slips ("to in the" at l.37/57/75/96/103/104, "in in the" at l.96/103/111). Still open: "takes the user query" at l.34/111, typos at l.5/l.37/l.76. 10/10 pass.
+- 2026-11-28: **at the learner's explicit request (a one-time override of the no-edit rule)**, the tutor applied these wording fixes to `my_harness/agent.py` itself: comments only, no code changed. 10/10 pass. Review closed.
 
 ## Compare
 - (pending)
