@@ -13,6 +13,8 @@ Done so far in s01: concept taught (restarted twice at the learner's request), h
 - [x] Folder split: `my_harness/` belongs only to the learner; `tutor/` holds the tutor's files
 
 ## Chapters
+Status rule (learner's decision, 2026-11-29): a chapter is **done** after Compare (step 6), a commit, and the `sNN-done` tag. `my_harness/NOTES.md` is **not** required; don't ask for it at the Checkpoint. The learner plans a separate repo for the my_harness assets, with one `ARTICLE.md` per chapter for social media.
+
 | Ch | Topic | Status |
 |---|---|---|
 | s01 | Agent Loop | in progress |

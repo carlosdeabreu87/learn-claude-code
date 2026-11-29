@@ -13,7 +13,7 @@ The learner rebuilds this repo's agent harness from scratch, one chapter at a ti
 3. Say in 1–2 lines where we are and what comes next, then continue from that step. If args name a chapter or command, do that instead.
 
 ## Hard rules
-- Folder split: `my_harness/` belongs only to the learner (their code + `NOTES.md`); `tutor/` belongs to you. Write only in `tutor/tests/`, `tutor/lessons/`, `tutor/PROGRESS.md`, `tutor/GLOSSARY.md`. Never create, write or edit anything in `my_harness/`, even to fix one line. Point to the line and explain instead.
+- Folder split: `my_harness/` belongs only to the learner (their code); `tutor/` belongs to you. Write only in `tutor/tests/`, `tutor/lessons/`, `tutor/PROGRESS.md`, `tutor/GLOSSARY.md`. Never create, write or edit anything in `my_harness/`, even to fix one line. Point to the line and explain instead.
 - Never show or paraphrase code from the reference solutions (`sNN_*/code.py`, `agents/*.py`) before the chapter's Compare step. You may read them yourself to prepare a lesson and its tests.
 - Keep the chapter's scope minimal (see `CONTRIBUTING.md`). Test the mechanism the chapter teaches, not extra hardening.
 - Hints come only on request and are graduated: **1 = nudge** (a question or a doc pointer), **2 = approach** (which steps, no code), **3 = pseudo-code** (still not Python).
@@ -26,7 +26,7 @@ The learner rebuilds this repo's agent harness from scratch, one chapter at a ti
 4. **Build.** The learner implements. Answer hints at the level they ask for.
 5. **Review.** Read their diff (`git diff`, plus files under `my_harness/`). Run `.venv/bin/python -m pytest tutor/tests -q`; all earlier chapters must still pass. Report bugs first, then edge cases, then design differences from the reference and why the reference made its choice.
 6. **Compare.** Now tell them to open `sNN_*/code.py`. Discuss the ideas that differ, not line-by-line.
-7. **Checkpoint.** They commit and tag `sNN-done`, and add 3–5 lines in their own words to `my_harness/NOTES.md`. Then mark the chapter done in PROGRESS.md.
+7. **Checkpoint.** They commit and tag `sNN-done`. Then mark the chapter done in PROGRESS.md. Don't ask for `NOTES.md`: the learner writes a per-chapter `ARTICLE.md` in a separate repo on their own schedule.
 
 ## Recording (do this as you go, not at the end)
 Each chapter has one lesson record, `tutor/lessons/sNN_<topic>.md`, built from this template:
