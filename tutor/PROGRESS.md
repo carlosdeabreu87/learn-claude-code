@@ -1,8 +1,8 @@
 # Progress
 
-**Current:** s01 Agent Loop, **step 5 (Review)**: done 2026-11-28. The comment fixes were applied by the tutor (a one-time override, at the learner's request). Edge cases 1–3 (empty query, Ctrl-D/C, max_tokens) are still unfixed and optional. Compare is skipped (the learner's decision, 2026-11-29). Next: step 7 (Checkpoint), the learner tags `s01-done`.
+**Current:** s02 Tool Use, **step 1 (Concept)**: taught 2026-11-29 (in `lessons/s02_tool_use.md`). Next: step 2 (Check-in). Ask the questions, wait for the answers.
 
-**Resume here:** check whether the `s01-done` tag exists (`git tag -l s01-done`). If it does, mark s01 done in the table and start s02 at step 1 (Concept). The no-edit rule for `my_harness/` still holds; the override was one-time only.
+**Resume here:** if the check-in questions in `lessons/s02_tool_use.md` aren't answered yet, ask them again. Then write `tests/test_s02_tool_use.py` (step 3). s02 builds on the learner's `my_harness/agent.py`.
 
 Done so far in s01: concept taught (restarted twice at the learner's request), hands-on warm-up in a notebook (completed), and the check-in (Q1–Q3 all answered correctly; answers and corrections are recorded in the lesson file).
 
@@ -17,8 +17,8 @@ Status rule (learner's decision, 2026-11-29): a chapter is **done** after Review
 
 | Ch | Topic | Status |
 |---|---|---|
-| s01 | Agent Loop | in progress |
-| s02 | Tool Use | |
+| s01 | Agent Loop | done 2026-11-29 (tag `s01-done`) |
+| s02 | Tool Use | in progress |
 | s03 | Permission | |
 | s04 | Hooks | |
 | s05 | TodoWrite | |

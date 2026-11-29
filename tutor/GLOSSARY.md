@@ -25,14 +25,20 @@ One item in a message's `content` list. Types you've seen: `text`, `tool_use`, `
 **Context window** *(s01)*
 The maximum amount of text (measured in tokens) the model can read in one call: system prompt, tools and the whole `messages` list. Since `messages` grows each turn, you eventually hit it. See s08, compaction.
 
-**.env / python-dotenv** *(s01)*
-`.env` is a file of `KEY=value` lines (API key, `MODEL_ID`) kept out of git. `load_dotenv()` copies those lines into environment variables so `os.environ["MODEL_ID"]` works.
+**Dispatch map (`TOOL_HANDLERS`)** *(s02)*
+A dict from tool name to handler function, e.g. `{"bash": run_bash, "read_file": run_read}`. The loop looks up `block.name` in it instead of hardcoding one function, so adding a tool means adding one schema to `TOOLS` and one entry here. The loop itself doesn't change.
 
 **end_turn** *(s01)*
 The `stop_reason` value meaning "I'm finished, no tool needed". It tells the loop to exit.
 
+**.env / python-dotenv** *(s01)*
+`.env` is a file of `KEY=value` lines (API key, `MODEL_ID`) kept out of git. `load_dotenv()` copies those lines into environment variables so `os.environ["MODEL_ID"]` works.
+
 **Fake client (test double)** *(s01)*
 A stand-in for the real `Anthropic` client that plays back scripted responses (`tutor/tests/fake_client.py`). Tests run offline, free and repeatably. This works because `agent_loop` receives the client as an argument (dependency injection).
+
+**Glob** *(s02)*
+A filename pattern with wildcards: `*.py` matches every `.py` file in a folder, and `**/*.py` matches them in every subfolder too. In s02 it's also the name of a tool that lists the files matching a pattern.
 
 **Harness** *(s01)*
 All the code around the model that lets it work in a domain: **tools + knowledge + observation + actions + permissions**. "The model is the driver; the harness is the vehicle." That's what you're building.
@@ -54,6 +60,9 @@ Anthropic's endpoint for talking to Claude: send `model`, `system`, `messages`, 
 
 **`messages` (conversation history)** *(s01)*
 The list of `{"role": ..., "content": ...}` dicts the harness keeps and resends **in full** on every call. It's the model's only "memory", and it lives in your process, not on the server.
+
+**Path traversal / `safe_path`** *(s02)*
+Path traversal is escaping the working folder with a path like `../../etc/passwd` or `/etc/passwd`. `safe_path` resolves the path the model asked for and rejects it if it ends up outside the working directory. In s02 it protects only the file tools: bash stays unrestricted until s03.
 
 **REPL (Read–Eval–Print Loop)** *(s01)*
 An interactive prompt (`python` with no file) that reads a line, runs it, prints the result and waits for the next line. Your `agent.py` main block is also a REPL: read a question → run the agent loop → print the answer.
@@ -82,8 +91,11 @@ A `type: "thinking"` content block holding the model's reasoning before it answe
 **Token** *(s01)*
 The unit models read and write in, roughly ¾ of an English word. Context limits, `max_tokens` and pricing are all counted in tokens.
 
-**Tool** *(s01)*
-An action the harness offers the model, declared with `name`, `description` and `input_schema`, and implemented by a handler function (e.g. `bash` → `run_bash`). The model asks for it; the harness runs it.
+**Tool** *(s01, s02)*
+An action the harness offers the model, declared with `name`, `description` and `input_schema`, and implemented by a handler function (e.g. `bash` → `run_bash`). The model asks for it; the harness runs it. From s02 on, the harness can offer many tools, found by name in a dispatch map.
+
+**Tool handler** *(s02)*
+The Python function that does a tool's work, e.g. `run_read(path, limit=None)`. The model's `block.input` dict is passed as keyword arguments (`handler(**block.input)`), so the handler's parameter names must match the property names in that tool's `input_schema`.
 
 **tool_result** *(s01)*
 The block the harness sends back in a **user** message: `{"type": "tool_result", "tool_use_id": ..., "content": output}`. Every `tool_use` must get one in the very next message, or the API returns a 400.
