@@ -1,8 +1,8 @@
 # Progress
 
-**Current:** s01 Agent Loop, **step 5 (Review)**: done 2026-11-28. The comment fixes were applied by the tutor (a one-time override, at the learner's request). Edge cases 1–3 (empty query, Ctrl-D/C, max_tokens) are still unfixed and optional. Next: step 6 (Compare).
+**Current:** s01 Agent Loop, **step 5 (Review)**: done 2026-11-28. The comment fixes were applied by the tutor (a one-time override, at the learner's request). Edge cases 1–3 (empty query, Ctrl-D/C, max_tokens) are still unfixed and optional. Compare is skipped (the learner's decision, 2026-11-29). Next: step 7 (Checkpoint), the learner tags `s01-done`.
 
-**Resume here:** start step 6 (Compare): the learner opens `s01_agent_loop/code.py`, and you discuss the differing ideas listed under Review in the lesson file. The no-edit rule for `my_harness/` still holds; the override was one-time only.
+**Resume here:** check whether the `s01-done` tag exists (`git tag -l s01-done`). If it does, mark s01 done in the table and start s02 at step 1 (Concept). The no-edit rule for `my_harness/` still holds; the override was one-time only.
 
 Done so far in s01: concept taught (restarted twice at the learner's request), hands-on warm-up in a notebook (completed), and the check-in (Q1–Q3 all answered correctly; answers and corrections are recorded in the lesson file).
 
@@ -13,7 +13,7 @@ Done so far in s01: concept taught (restarted twice at the learner's request), h
 - [x] Folder split: `my_harness/` belongs only to the learner; `tutor/` holds the tutor's files
 
 ## Chapters
-Status rule (learner's decision, 2026-11-29): a chapter is **done** after Compare (step 6), a commit, and the `sNN-done` tag. `my_harness/NOTES.md` is **not** required; don't ask for it at the Checkpoint. The learner plans a separate repo for the my_harness assets, with one `ARTICLE.md` per chapter for social media.
+Status rule (learner's decision, 2026-11-29): a chapter is **done** after Review (step 5), a commit, and the `sNN-done` tag. Compare (step 6) is optional and runs only if the learner asks; they compare against the reference on their own during the build. `my_harness/NOTES.md` is **not** required; don't ask for it at the Checkpoint. The learner plans a separate repo for the my_harness assets, with one `ARTICLE.md` per chapter for social media.
 
 | Ch | Topic | Status |
 |---|---|---|

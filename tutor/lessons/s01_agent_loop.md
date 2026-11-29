@@ -98,4 +98,4 @@ Live task: `python -m my_harness.agent`, then ask: "how many .py files are in s0
 - 2026-11-28: **at the learner's explicit request (a one-time override of the no-edit rule)**, the tutor applied these wording fixes to `my_harness/agent.py` itself: comments only, no code changed. 10/10 pass. Review closed.
 
 ## Compare
-- (pending)
+- Skipped at the learner's request (2026-11-29): they compared against `s01_agent_loop/code.py` several times during the build. The design differences are recorded under Review.

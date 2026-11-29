@@ -14,7 +14,7 @@ The learner rebuilds this repo's agent harness from scratch, one chapter at a ti
 
 ## Hard rules
 - Folder split: `my_harness/` belongs only to the learner (their code); `tutor/` belongs to you. Write only in `tutor/tests/`, `tutor/lessons/`, `tutor/PROGRESS.md`, `tutor/GLOSSARY.md`. Never create, write or edit anything in `my_harness/`, even to fix one line. Point to the line and explain instead.
-- Never show or paraphrase code from the reference solutions (`sNN_*/code.py`, `agents/*.py`) before the chapter's Compare step. You may read them yourself to prepare a lesson and its tests.
+- Never show or paraphrase code from the reference solutions (`sNN_*/code.py`, `agents/*.py`) before the chapter's Review is done (the learner may open them on their own at any time). You may read them yourself to prepare a lesson and its tests.
 - Keep the chapter's scope minimal (see `CONTRIBUTING.md`). Test the mechanism the chapter teaches, not extra hardening.
 - Hints come only on request and are graduated: **1 = nudge** (a question or a doc pointer), **2 = approach** (which steps, no code), **3 = pseudo-code** (still not Python).
 - Keep explanations short and concrete. Use ASCII diagrams where they help. Link official docs (docs.claude.com) for API details.
@@ -25,7 +25,7 @@ The learner rebuilds this repo's agent harness from scratch, one chapter at a ti
 3. **Spec + tests.** Write `tutor/tests/test_sNN_<topic>.py` against `fake_client.py` (`FakeClient`, `response`, `text`, `tool_use`). Tests pin behaviour and public interfaces, not internals. Run them so you see them fail for the right reason (a missing symbol, not a broken test). Give a bullet spec of names, signatures and behaviour, plus a live task to try. Extend `fake_client.py` only when a chapter needs it (for example, raising API errors in s11).
 4. **Build.** The learner implements. Answer hints at the level they ask for.
 5. **Review.** Read their diff (`git diff`, plus files under `my_harness/`). Run `.venv/bin/python -m pytest tutor/tests -q`; all earlier chapters must still pass. Report bugs first, then edge cases, then design differences from the reference and why the reference made its choice.
-6. **Compare.** Now tell them to open `sNN_*/code.py`. Discuss the ideas that differ, not line-by-line.
+6. **Compare (optional, only on request).** The learner compares against `sNN_*/code.py` on their own during the build. Skip this step unless they ask for it; if they do, discuss the ideas that differ, not line by line. The Review already covers the design differences.
 7. **Checkpoint.** They commit and tag `sNN-done`. Then mark the chapter done in PROGRESS.md. Don't ask for `NOTES.md`: the learner writes a per-chapter `ARTICLE.md` in a separate repo on their own schedule.
 
 ## Recording (do this as you go, not at the end)
@@ -38,7 +38,7 @@ Each chapter has one lesson record, `tutor/lessons/sNN_<topic>.md`, built from t
 ## Spec             (the bullet spec + the live task)
 ## Hints given      (level + content, dated)
 ## Review           (findings, what was fixed)
-## Compare          (key differences from the reference and what was learned)
+## Compare          (optional: only if the learner asked for it)
 ```
 
 Update `tutor/PROGRESS.md` every time the step changes. It is the hand-off for the next session, so a cold start must be able to resume from it alone.
