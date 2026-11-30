@@ -1,6 +1,6 @@
 # Progress
 
-**Current:** s02 Tool Use, **step 1 (Concept)**: taught 2026-11-29 (in `lessons/s02_tool_use.md`). Next: step 2 (Check-in). Ask the questions, wait for the answers.
+**Current:** s02 Tool Use, **step 2 (Check-in)**: concept taught 2026-11-29, then restarted the same day at the learner's request (see `lessons/s02_tool_use.md`). Q1–Q3 re-asked; waiting for the answers.
 
 **Resume here:** if the check-in questions in `lessons/s02_tool_use.md` aren't answered yet, ask them again. Then write `tests/test_s02_tool_use.py` (step 3). s02 builds on the learner's `my_harness/agent.py`.
 

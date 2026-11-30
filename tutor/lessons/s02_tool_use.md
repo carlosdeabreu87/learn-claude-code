@@ -1,7 +1,7 @@
 # s02: Tool Use: "Add a tool, add just one handler"
 
 ## Concept
-Taught 2026-11-29.
+Taught 2026-11-29. Restarted 2026-11-29 at the learner's request (same content, framed around their `my_harness/agent.py:67`, the hardcoded `run_command(...)` line).
 - **Problem:** with only bash, the model has to spell every file action as a shell command (`cat`, `echo > file`, `sed`). That's an extra translation step that wastes tokens and invites quoting and escaping errors. Dedicated tools (`read_file`, `write_file`, `edit_file`, `glob`) say what the model means directly.
 - **Mechanism:** a dispatch map, `TOOL_HANDLERS = {name: function}`. The one line that hardcoded `run_command(...)` becomes a lookup by `block.name`. The loop is otherwise unchanged.
 - **Diagram:**
@@ -24,7 +24,7 @@ Taught 2026-11-29.
 - Multiple tool calls in one response: executed one by one, in `response.content` order. Concurrency is out of scope; the README appendix covers how CC batches them.
 
 ## Check-in
-Asked 2026-11-29 (answers pending):
+Asked 2026-11-29, re-asked after the restart (answers pending):
 - Q1: The model calls `read_file` with input `{"file_path": "a.py"}`, but the handler is `run_read(path, limit=None)`. What happens at `handler(**block.input)`, and which of the two tables is wrong?
 - Q2: The model asks for a tool that isn't in `TOOL_HANDLERS`, or `read_file` hits a missing file. Why can't the loop crash or skip that call, and what should go back to the model?
 - Q3: `read_file("../../etc/passwd")` is blocked by `safe_path`. Name a way the model can still read that file in s02.
