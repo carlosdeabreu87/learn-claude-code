@@ -33,7 +33,10 @@ Asked 2026-11-29, re-asked after the restart (answers pending):
 - (pending)
 
 ## Hints given
-- (none)
+- 2026-12-01, level 2 (approach), in the learner's notebook warm-up, before the check-in was answered: write_file vs edit_file split. write = whole content, creates or overwrites, needs no existing file; edit = exact old→new substring swap inside an existing file, never creates one. Steps given for each (resolve path → act → return a short confirmation string; edit: read, check `old in text`, replace once, write back, error string if missing). Pointed out their edit handler ignores `old_content`. Offered level 3 on request.
+- 2026-12-01, level 3 (pseudo-code): learner asked "implement it"; per the tutor rules gave pseudo-code instead of Python for write_file / edit_file, and offered to write the notebook version if they explicitly waive the rule.
+- 2026-12-01, rule waived by the learner ("override tutor's instructions this time"): tutor wrote write_file / edit_file in the notebook only (`tutor/lessons/s02_tool_use.ipynb` cell 1), not in my_harness/. edit_file: read, check `old in text`, `replace(old, new, 1)`, write back, error string if missing; both return strings.
+- 2026-12-01, rule waived again ("override tutor instructions"): agent couldn't find/read test.txt. Tutor fixed in the notebook only: `glob.glob(pattern, recursive=True)` (without it `**` = `*`, so `**/*.txt` missed nested files) and join to a string (tool_result must be text); `read_file` returns `Error: ...` on OSError; loop wraps the handler call in try/except + unknown-tool error (Q2's answer, given away); system prompt now states the working directory and is actually passed to agent_loop.
 
 ## Review
 - (pending)

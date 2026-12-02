@@ -31,8 +31,8 @@ def run_command(command):     # the harness's implementation of the "bash" tool.
 
 
 
-def agent_loop(messages, client, model, system = ""):    # the agent_loop function is the core of the agent, it sends the whole conversation history to the model, 
-                                                         # this function also loops over the model response blocks and appends their results, including those from tools calls (if any).
+def agent_loop(message_history, client, model, system = ""):    # the agent_loop function is the core of the agent, it sends the whole conversation history to the model, 
+                                                                # this function also loops over the model response blocks and appends their results, including those from tools calls (if any).
 
     while True:   # this loop queries the model and appends its responses to the conversation history (messages).
 
@@ -40,11 +40,11 @@ def agent_loop(messages, client, model, system = ""):    # the agent_loop functi
             model = model,
             max_tokens = 1000,
             tools = TOOLS,
-            messages = messages,
+            messages = message_history,
             system = system,
         )
 
-        messages.append(                                # this appends the model response to the conversation history (messages). It is required to be appended with assistant role, and to append the full response content (all the blocks in the response).
+        message_history.append(                                # this appends the model response to the conversation history (messages). It is required to be appended with assistant role, and to append the full response content (all the blocks in the response).
             {
                 "role": "assistant",
                 "content": response.content,
@@ -72,7 +72,7 @@ def agent_loop(messages, client, model, system = ""):    # the agent_loop functi
                         "content": output,
                         })
 
-            messages.append({                           # this appends the results to the conversation history (messages) with the user role, it is required to be appended with user role, and to append the full results content (all the blocks in the results),
+            message_history.append({                           # this appends the results to the conversation history (messages) with the user role, it is required to be appended with user role, and to append the full results content (all the blocks in the results),
                                                         # in short, this is the full answer of the harness to the model's request for tool(s) execution(s).
                 "role": "user",
                 "content": results,
@@ -90,7 +90,7 @@ if __name__ == "__main__":                      # the main function that runs th
 
     system = "Give a short and concise answer to the user's query."    # this is the system prompt that is used to guide and enforce the agent's behavior.
 
-    messages = []                               # the conversation history (the model's context): every user, assistant and tool_result message, resent on every call. It lives only in RAM and is lost on exit.
+    message_history = []                               # the conversation history (the model's context): every user, assistant and tool_result message, resent on every call. It lives only in RAM and is lost on exit.
 
 
     while True:                                 # this is the main loop that runs the agent, takes user input and appends it to the conversation history (messages), also calls the agent loop and prints the output (last message in the conversation history).
@@ -101,16 +101,16 @@ if __name__ == "__main__":                      # the main function that runs th
             break
 
         else:                                   # the else block appends the user query to the conversation history, calls the agent loop, and prints the output (last message in the conversation history).
-            messages.append(                    # this appends the user query to the conversation history.
+            message_history.append(                    # this appends the user query to the conversation history.
                 {
                     "role": "user",
                     "content": query
                 }
             )
 
-            agent_loop(messages, client, model, system)      # this function is the core of the agent, it sends the whole conversation history to the model.
+            agent_loop(message_history, client, model, system)      # this function is the core of the agent, it sends the whole conversation history to the model.
 
-            blocks = messages[-1]["content"]                 # this gets the last message in the conversation history (the assistant's response).
+            blocks = message_history[-1]["content"]                 # this gets the last message in the conversation history (the assistant's response).
 
             for block in blocks:                             # this loops over the blocks in the last message.
                 if getattr(block, "type", None) == "text":   # this checks if the block is a text block.
