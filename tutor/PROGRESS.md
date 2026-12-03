@@ -1,8 +1,8 @@
 # Progress
 
-**Current:** s02 Tool Use, **step 7 (Checkpoint)**: review passed 2026-12-02 (25/25). 2026-12-02: the learner tagged `s02-done` but **without committing**; the tag points at `3675c2d` (the warm-up commit) and the s02 code is still uncommitted. Asked them to commit and move the tag (`git tag -f s02-done`, and `git push -f origin s02-done` if it was already pushed).
+**Current:** s03 Permission, **step 2 (Check-in)**: concept taught 2026-12-02; Q1–Q3 asked in `lessons/s03_permission.md`, waiting for the answers.
 
-**Resume here:** check that `git rev-parse s02-done` equals HEAD and `git status` shows `my_harness/agent.py` clean. If so, mark s02 done in the table below and start s03 Permission (step 1, Concept), offering nothing extra. Note for s03: Q3 of s02 (bash bypasses any file-tool guard) is the natural hook, and the learner dropped safe_path, so file tools are unguarded too.
+**Resume here:** if the check-in isn't answered, ask Q1–Q3 again. Then write `tests/test_s03_permission.py` (step 3) against the learner's names (`run_command`, `glob_pattern`, `TOOL_FUNCTION_MAPPING`, `file_path`). The learner has no WORKDIR/safe_path, so a "writing outside the workspace" rule needs its own notion of the workspace (ask them); they consistently prefer the simplest version, so propose a minimal spec. `ask_user` uses `input()`: tests should monkeypatch `builtins.input`.
 
 Done so far in s01: concept taught (restarted twice at the learner's request), hands-on warm-up in a notebook (completed), and the check-in (Q1–Q3 all answered correctly; answers and corrections are recorded in the lesson file).
 
@@ -18,8 +18,8 @@ Status rule (learner's decision, 2026-11-29): a chapter is **done** after Review
 | Ch | Topic | Status |
 |---|---|---|
 | s01 | Agent Loop | done 2026-11-29 (tag `s01-done`) |
-| s02 | Tool Use | in progress |
-| s03 | Permission | |
+| s02 | Tool Use | done 2026-12-02 (tag `s02-done`, `56fa20d`) |
+| s03 | Permission | in progress |
 | s04 | Hooks | |
 | s05 | TodoWrite | |
 | s06 | Subagent | |

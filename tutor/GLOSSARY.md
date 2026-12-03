@@ -25,6 +25,9 @@ One item in a message's `content` list. Types you've seen: `text`, `tool_use`, `
 **Context window** *(s01)*
 The maximum amount of text (measured in tokens) the model can read in one call: system prompt, tools and the whole `messages` list. Since `messages` grows each turn, you eventually hit it. See s08, compaction.
 
+**Deny list** *(s03)*
+Gate 1 of the permission pipeline: patterns (e.g. `"rm -rf /"`, `"sudo"`) that are refused outright, without asking. In the course it's a substring check, which is easy to bypass (`rm -r -f /`), so it's a teaching device, not real security.
+
 **Dispatch map (`TOOL_HANDLERS`)** *(s02)*
 A dict from tool name to handler function, e.g. `{"bash": run_bash, "read_file": run_read}`. The loop looks up `block.name` in it instead of hardcoding one function, so adding a tool means adding one schema to `TOOLS` and one entry here. The loop itself doesn't change.
 
@@ -42,6 +45,9 @@ A filename pattern with wildcards: `*.py` matches every `.py` file in a folder, 
 
 **Harness** *(s01)*
 All the code around the model that lets it work in a domain: **tools + knowledge + observation + actions + permissions**. "The model is the driver; the harness is the vehicle." That's what you're building.
+
+**Human-in-the-loop approval** *(s03)*
+Gate 3: the harness pauses and asks the user `Allow? [y/N]` before running a risky call. The default (just Enter) is deny. A refusal is still sent back to the model as a `tool_result`.
 
 **input_schema** *(s01)*
 Part of a tool definition: a JSON Schema describing the tool's arguments (`{"type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}`). The model uses it to produce a valid `input`.
@@ -63,6 +69,9 @@ The list of `{"role": ..., "content": ...}` dicts the harness keeps and resends 
 
 **Path traversal / `safe_path`** *(s02)*
 Path traversal is escaping the working folder with a path like `../../etc/passwd` or `/etc/passwd`. `safe_path` resolves the path the model asked for and rejects it if it ends up outside the working directory. In s02 it protects only the file tools: bash stays unrestricted until s03.
+
+**Permission pipeline / gate** *(s03)*
+Code that decides, **before** a tool runs, whether it may: deny list → rules → ask the user → allow. Inserted into the loop as one check in front of the dispatch; the model can't skip it because the model never runs anything itself.
 
 **REPL (Read–Eval–Print Loop)** *(s01)*
 An interactive prompt (`python` with no file) that reads a line, runs it, prints the result and waits for the next line. Your `agent.py` main block is also a REPL: read a question → run the agent loop → print the answer.
