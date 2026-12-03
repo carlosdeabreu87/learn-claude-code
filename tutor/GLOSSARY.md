@@ -97,8 +97,8 @@ An action the harness offers the model, declared with `name`, `description` and 
 **Tool handler** *(s02)*
 The Python function that does a tool's work, e.g. `run_read(path, limit=None)`. The model's `block.input` dict is passed as keyword arguments (`handler(**block.input)`), so the handler's parameter names must match the property names in that tool's `input_schema`.
 
-**tool_result** *(s01)*
-The block the harness sends back in a **user** message: `{"type": "tool_result", "tool_use_id": ..., "content": output}`. Every `tool_use` must get one in the very next message, or the API returns a 400.
+**tool_result** *(s01, s02)*
+The block the harness sends back in a **user** message: `{"type": "tool_result", "tool_use_id": ..., "content": output}`. Every `tool_use` must get one in the very next message, or the API returns a 400. In s02 this means failures get answered too: an unknown tool name or a handler exception becomes an error string in `content` (optionally with `"is_error": true`), never a skipped result. See [handling tool errors](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use).
 
 **tool_use** *(s01)*
 A content block in which the model asks for a tool to be run. It has `id`, `name` and `input`. When it's present, `stop_reason` is `"tool_use"`.

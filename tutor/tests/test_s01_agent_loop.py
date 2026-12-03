@@ -5,9 +5,10 @@ from my_harness.agent import TOOLS, agent_loop, run_command
 
 # --- the tool ---------------------------------------------------------------
 
-def test_tools_declares_a_single_bash_tool():
-    assert [t["name"] for t in TOOLS] == ["bash"]
-    schema = TOOLS[0]["input_schema"]
+def test_tools_declares_a_shell_tool():
+    # s01 had exactly one tool; from s02 on, it is one of several. Tool name "run_command" (learner's choice, 2026-12-02).
+    [bash] = [t for t in TOOLS if t["name"] == "run_command"]
+    schema = bash["input_schema"]
     assert schema["type"] == "object"
     assert "command" in schema["properties"]
     assert schema["required"] == ["command"]
@@ -51,7 +52,7 @@ def test_model_receives_model_tools_and_history():
 
 
 def test_tool_call_is_executed_and_result_fed_back():
-    call = tool_use("bash", command="echo 42")
+    call = tool_use("run_command", command="echo 42")
     client = FakeClient([response(call), response(text("the answer is 42"))])
     messages = [{"role": "user", "content": "what is echo 42?"}]
 
@@ -66,8 +67,8 @@ def test_tool_call_is_executed_and_result_fed_back():
 
 
 def test_parallel_tool_calls_all_get_results_in_one_message():
-    a = tool_use("bash", command="echo a")
-    b = tool_use("bash", command="echo b")
+    a = tool_use("run_command", command="echo a")
+    b = tool_use("run_command", command="echo b")
     client = FakeClient([response(text("running two"), a, b), response(text("done"))])
     messages = [{"role": "user", "content": "go"}]
 
@@ -80,9 +81,9 @@ def test_parallel_tool_calls_all_get_results_in_one_message():
 
 def test_loop_keeps_going_until_model_stops_calling_tools():
     client = FakeClient([
-        response(tool_use("bash", command="echo 1")),
-        response(tool_use("bash", command="echo 2")),
-        response(tool_use("bash", command="echo 3")),
+        response(tool_use("run_command", command="echo 1")),
+        response(tool_use("run_command", command="echo 2")),
+        response(tool_use("run_command", command="echo 3")),
         response(text("finished")),
     ])
     messages = [{"role": "user", "content": "count"}]

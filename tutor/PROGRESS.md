@@ -1,8 +1,8 @@
 # Progress
 
-**Current:** s02 Tool Use, **step 2 (Check-in)**: concept taught 2026-11-29, then restarted the same day at the learner's request (see `lessons/s02_tool_use.md`). Q1–Q3 re-asked; waiting for the answers.
+**Current:** s02 Tool Use, **step 7 (Checkpoint)**: review passed 2026-12-02 (25/25). 2026-12-02: the learner tagged `s02-done` but **without committing**; the tag points at `3675c2d` (the warm-up commit) and the s02 code is still uncommitted. Asked them to commit and move the tag (`git tag -f s02-done`, and `git push -f origin s02-done` if it was already pushed).
 
-**Resume here:** if the check-in questions in `lessons/s02_tool_use.md` aren't answered yet, ask them again. Then write `tests/test_s02_tool_use.py` (step 3). s02 builds on the learner's `my_harness/agent.py`.
+**Resume here:** check that `git rev-parse s02-done` equals HEAD and `git status` shows `my_harness/agent.py` clean. If so, mark s02 done in the table below and start s03 Permission (step 1, Concept), offering nothing extra. Note for s03: Q3 of s02 (bash bypasses any file-tool guard) is the natural hook, and the learner dropped safe_path, so file tools are unguarded too.
 
 Done so far in s01: concept taught (restarted twice at the learner's request), hands-on warm-up in a notebook (completed), and the check-in (Q1–Q3 all answered correctly; answers and corrections are recorded in the lesson file).
 
